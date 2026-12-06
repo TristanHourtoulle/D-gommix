@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Cinzel } from 'next/font/google'
+import { SessionKeepAlive } from '@/components/session-keep-alive'
 import { SplashGate } from '@/components/splash/splash-overlay'
 import { ThemeScript } from '@/components/theme/theme-script'
 import { ToastProvider } from '@/components/ui/toast'
@@ -57,6 +58,12 @@ export default function RootLayout({
           Amis landing in /lobby). `children` stays a server subtree.
         */}
         <ToastProvider>{children}</ToastProvider>
+        {/*
+          Renews the session cookie at boot and whenever the app comes back to
+          the foreground. Mounted here, once per document, so it covers every
+          route group; it renders nothing.
+        */}
+        <SessionKeepAlive />
         {/*
           The opening sequence (« Le déroulé »), once per session. It lives here
           — above every route group — for two reasons: this is the only node
