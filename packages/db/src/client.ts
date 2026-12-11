@@ -16,7 +16,10 @@ export interface CreateDbOptions {
 
 export type Db = ReturnType<typeof createDb>
 
-export function createDb(url: string, { idleTimeoutSeconds = DB_IDLE_TIMEOUT_SECONDS }: CreateDbOptions = {}) {
+export function createDb(
+  url: string,
+  { idleTimeoutSeconds = DB_IDLE_TIMEOUT_SECONDS }: CreateDbOptions = {}
+) {
   const client = postgres(url, { max: 10, idle_timeout: idleTimeoutSeconds })
   return drizzle(client, { schema })
 }
