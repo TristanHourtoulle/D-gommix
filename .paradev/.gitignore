@@ -1,0 +1,6 @@
+# Per-workspace state written by setup.sh / run.sh (ports, database name, pid file)
+local/
+# Port labels are generated per workspace because every workspace has its own ports
+ports.json
+# Personal overrides (see docs.paradev.com/setup-teardown-scripts)
+config.local.json
